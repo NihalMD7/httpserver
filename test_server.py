@@ -1,5 +1,8 @@
 import http.client ,socket,sys,subprocess,time,unittest
+import os
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+SERVER = os.path.join(HERE,"pypractice","finalhttpserver","httpserver.py")
 PORT =8080
 
 def ask(method,path):
@@ -15,7 +18,7 @@ def ask(method,path):
 class ServerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.proc=subprocess.Popen([sys.executable,"pypractice/finalhttpserver/httpserver.py"]) #doubt
+        cls.proc=subprocess.Popen([sys.executable,SERVER]) 
         for _ in range(50):
             try:
                 ask("GET","/")
